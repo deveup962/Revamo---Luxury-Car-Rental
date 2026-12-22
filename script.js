@@ -3,7 +3,6 @@ const menu = document.getElementById('menu');
 const burger = document.getElementById('burger');
 const subs = document.querySelectorAll('.has-sub');
 
-// Darken the navbar on scroll
 const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll);
 onScroll();
@@ -12,7 +11,7 @@ function closeSubs(except) {
   subs.forEach(li => {
     if (li === except) return;
     li.classList.remove('open');
-    li.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false');
+    li.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
   });
 }
 
@@ -24,10 +23,8 @@ function setMenu(open) {
   if (!open) closeSubs();
 }
 
-// Mobile menu
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 
-// Submenus
 subs.forEach(li => {
   const btn = li.querySelector('.sub-toggle');
   btn.addEventListener('click', () => {
@@ -38,7 +35,6 @@ subs.forEach(li => {
 
 document.addEventListener('click', e => {
   if (!e.target.closest('.has-sub')) closeSubs();
-  // close the menu after a link is clicked
   if (e.target.closest('.menu a')) setMenu(false);
 });
 
@@ -48,7 +44,6 @@ document.addEventListener('keydown', e => {
 
 window.matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
 
-// Active link
 document.querySelectorAll('a.link').forEach(link => {
   link.addEventListener('click', () => {
     document.querySelector('.link.active')?.classList.remove('active');
@@ -56,46 +51,33 @@ document.querySelectorAll('a.link').forEach(link => {
   });
 });
 
-// Video
-const modal = document.getElementById('modal');
-const video = document.getElementById('video');
-document.getElementById('openVideo').addEventListener('click', () => modal.showModal());
-document.getElementById('closeVideo').addEventListener('click', () => modal.close());
-modal.addEventListener('close', () => video.pause());
-
-// Fleet: edit names, prices and image files here (sample data)
-const cars = [
-  { name: 'City Hatchback', type: 'economy', label: 'Economy', seats: 5, gear: 'Manual', bags: 2, price: 35, img: 'image/01.webp' },
-  { name: 'Compact Sedan', type: 'economy', label: 'Economy', seats: 5, gear: 'Automatic', bags: 3, price: 45, img: 'image/02.webp' },
-  { name: 'Family SUV', type: 'suv', label: 'SUV', seats: 5, gear: 'Automatic', bags: 4, price: 70, img: 'image/03.webp' },
-  { name: 'Executive Sedan', type: 'luxury', label: 'Luxury', seats: 5, gear: 'Automatic', bags: 3, price: 120, img: 'image/04.webp' },
-  { name: 'Premium SUV', type: 'luxury', label: 'Luxury', seats: 7, gear: 'Automatic', bags: 4, price: 140, img: 'image/05.webp' },
-  { name: 'Passenger Van', type: 'van', label: 'Van', seats: 9, gear: 'Manual', bags: 6, price: 90, img: 'image/06.webp' }
+const tips = [
+  { name: 'Getting Around London', type: 'transport', label: 'Transport', desc: 'Tube, buses, walking & Oyster/contactless tips.', img: 'image/images (2).jpg' },
+  { name: 'Best Time to Visit Attractions', type: 'attractions', label: 'Attractions', desc: 'Avoid queues at the big sights.', img: 'image/images (3).jpg' },
+  { name: 'Free Things to Do', type: 'budget', label: 'Budget', desc: 'Museums, parks, and markets that cost nothing.', img: 'image/image.jpg' },
+  { name: 'Where to Eat Like a Local', type: 'food', label: 'Food', desc: 'Markets, pubs, and neighbourhood spots.', img: 'image/henrietta-st.webp' },
+  { name: 'Neighbourhood Guide', type: 'attractions', label: 'Attractions', desc: 'Soho, South Bank, Notting Hill & more.', img: 'image/images (1).jpg' },
+  { name: 'Budget Transport Hacks', type: 'budget', label: 'Budget', desc: 'Save on daily travel with smart choices.', img: 'image/london_transport.jpg' }
 ];
 
-const grid = document.getElementById('cars');
+const grid = document.getElementById('tipsGrid');
 const filters = document.querySelectorAll('.filter');
 
-function showCars(type) {
-  grid.innerHTML = cars
-    .filter(car => type === 'all' || car.type === type)
-    .map(car => `
-  <article class="car">
-    <div class="car-photo">
-      <span class="tag">${car.label}</span>
-      <img src="${car.img}" alt="${car.name}" onerror="this.remove()">
-    </div>
-    <div class="car-body">
-      <h3>${car.name}</h3>
-      <ul class="specs">
-        <li>${car.seats} Seats</li>
-        <li>${car.gear}</li>
-        <li>${car.bags} Bags</li>
-      </ul>
-      <p class="price">€${car.price} <small>/ day</small></p>
-      <a href="#contact" class="btn">View Vehicle</a>
-    </div>
-  </article>`)
+function showTips(type) {
+  grid.innerHTML = tips
+    .filter(t => type === 'all' || t.type === type)
+    .map(t => `
+      <article class="car">
+        <div class="car-photo">
+          <span class="tag">${t.label}</span>
+          <img src="${t.img}" alt="${t.name}" onerror="this.style.display='none'">
+        </div>
+        <div class="car-body">
+          <h3>${t.name}</h3>
+          <p style="margin:10px 0 16px;color:#555;font-size:14.5px;">${t.desc}</p>
+          <a href="#about" class="btn">Read Tip</a>
+        </div>
+      </article>`)
     .join('');
 
   filters.forEach(btn => {
@@ -105,27 +87,25 @@ function showCars(type) {
   });
 }
 
-// Filter buttons and the "Cars" menu links
 document.querySelectorAll('[data-filter]').forEach(el => {
-  el.addEventListener('click', () => showCars(el.dataset.filter));
+  el.addEventListener('click', () => showTips(el.dataset.filter));
 });
 
-showCars('all');
+showTips('all');
 
-// FAQ Accordion
 document.querySelectorAll('.acc-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.parentElement;
     const isOpen = item.classList.contains('active');
-
     document.querySelectorAll('.acc-item').forEach(i => {
       i.classList.remove('active');
       i.querySelector('span').textContent = '+';
     });
-
     if (!isOpen) {
       item.classList.add('active');
       btn.querySelector('span').textContent = '−';
     }
   });
 });
+
+setTimeout(() => document.querySelector('.loader')?.remove(), 1400);

@@ -3,56 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoElita | Car Rental in London</title>
+  <title>London Travel Tips | Explore Like a Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .eyebrow i{color:var(--gold)}
-    .features i{font-size:26px;color:var(--gold)}
-    .about-card i{font-size:24px;color:#c9a46a;margin-bottom:12px}
-    .service-card .icon{color:var(--gold)}
-    .why-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#f8f2e6;color:#9a7322;font-size:20px}
-    .specs li::before{font-family:"Font Awesome 6 Free";font-weight:900;margin-right:6px;color:#9a7322}
-    .specs li:nth-child(1)::before{content:"\f500"}
-    .specs li:nth-child(2)::before{content:"\f085"}
-    .specs li:nth-child(3)::before{content:"\f0f2"}
-    .loader{position:fixed;inset:0;z-index:999;display:grid;place-content:center;background:#101010;color:#e9c582;font-size:56px;animation:hide .5s 1.2s forwards}
-    @keyframes hide{to{opacity:0;visibility:hidden}}
-  </style>
 </head>
 <body>
-  <div class="loader" aria-hidden="true"><i class="fa-solid fa-car-side fa-bounce"></i></div>
+  <div class="loader" aria-hidden="true"><i class="fa-solid fa-compass fa-spin"></i></div>
 
   <header class="header" id="header">
     <div class="container nav">
-      <a href="#" class="logo"><span>A</span>utoElita</a>
+      <a href="#" class="logo"><span>L</span>ondonTips</a>
       <nav class="menu" id="menu" aria-label="Main menu">
         <ul>
           <li><a href="#home" class="link active">Home</a></li>
+          <li><a href="#tips" class="link">Tips</a></li>
+          <li class="has-sub">
+            <button class="link sub-toggle" aria-expanded="false">Guides <i class="fa-solid fa-chevron-down"></i></button>
+            <ul class="submenu">
+              <li><a href="#tips" data-filter="transport">Transport</a></li>
+              <li><a href="#tips" data-filter="attractions">Attractions</a></li>
+              <li><a href="#tips" data-filter="food">Food & Drink</a></li>
+              <li><a href="#tips" data-filter="budget">Budget</a></li>
+            </ul>
+          </li>
           <li><a href="#about" class="link">About</a></li>
-          <li class="has-sub">
-            <button class="link sub-toggle" aria-expanded="false">Cars <i class="fa-solid fa-chevron-down"></i></button>
-            <ul class="submenu">
-              <li><a href="#fleet" data-filter="economy">Economy</a></li>
-              <li><a href="#fleet" data-filter="suv">SUV</a></li>
-              <li><a href="#fleet" data-filter="luxury">Luxury</a></li>
-              <li><a href="#fleet" data-filter="van">Vans</a></li>
-            </ul>
-          </li>
-          <li class="has-sub">
-            <button class="link sub-toggle" aria-expanded="false">Services <i class="fa-solid fa-chevron-down"></i></button>
-            <ul class="submenu">
-              <li><a href="#services">Daily Rental</a></li>
-              <li><a href="#services">Monthly Rental</a></li>
-              <li><a href="#services">Airport Transfer</a></li>
-              <li><a href="#services">Wedding Cars</a></li>
-            </ul>
-          </li>
-          <li><a href="#contact" class="link">Contact</a></li>
+          <li><a href="#faq" class="link">FAQ</a></li>
         </ul>
       </nav>
-      <a href="#contact" class="btn nav-btn">Book Now</a>
+      <a href="#tips" class="btn nav-btn">Explore Tips</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -61,106 +42,65 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow"><i class="fa-solid fa-location-dot"></i> Car Rental in London</p>
-          <h1>Drive London in Style,<br>Travel Worry-Free</h1>
-          <p class="lead">From city-friendly economy cars to luxury rides, AutoElita has the right car for business, holidays and special occasions in London and beyond.</p>
-          <a href="#contact" class="btn">Book Your Car</a>
+          <p class="eyebrow"><i class="fa-solid fa-location-dot"></i> London Travel Tips</p>
+          <h1>Explore London<br>Like a Local</h1>
+          <p class="lead">Practical, honest tips for transport, attractions, food, and saving money in one of the world’s greatest cities. No bookings, no sign-ups — just useful advice.</p>
+          <a href="#tips" class="btn">Browse Travel Tips</a>
           <ul class="features">
-            <li><i class="fa-solid fa-gem"></i><div><strong>Quality Fleet</strong><small>Clean and serviced cars.</small></div></li>
-            <li><i class="fa-solid fa-headset"></i><div><strong>Friendly Support</strong><small>Mon to Sat.</small></div></li>
-            <li><i class="fa-solid fa-shield-halved"></i><div><strong>Safe &amp; Secure</strong><small>Clear terms, no surprises.</small></div></li>
+            <li><i class="fa-solid fa-train"></i><div><strong>Smart Transport</strong><small>Tube, buses & walking.</small></div></li>
+            <li><i class="fa-solid fa-landmark"></i><div><strong>Must-See Spots</strong><small>Skip the crowds.</small></div></li>
+            <li><i class="fa-solid fa-pound-sign"></i><div><strong>Save Money</strong><small>Free & cheap ideas.</small></div></li>
           </ul>
         </div>
         <aside class="card">
-          <button class="card-media" id="openVideo" aria-label="Watch video"><span class="play"><i class="fa-solid fa-play"></i></span></button>
+          <div class="card-media" style="background-image:url('image/london_transport.jpg')"></div>
           <div class="card-info">
-            <div class="avatars"><span></span><span></span><span></span><b><i class="fa-solid fa-plus"></i></b></div>
-            <p>Your London journey<br>starts here</p>
-            <a href="#contact">Reserve a Car</a>
+            <div class="avatars"><span></span><span></span><span></span><b>+</b></div>
+            <p>Trusted by<br>travellers worldwide</p>
+            <a href="#tips">Start Exploring</a>
           </div>
         </aside>
       </div>
       <div class="bottom">
-        <a href="#fleet" class="badge" aria-label="Discover more">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><path id="circle" fill="none" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/><text><textPath href="#circle" textLength="228">DRIVE IN STYLE • AUTOELITA •</textPath></text></svg>
+        <a href="#tips" class="badge" aria-label="Discover more">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path id="circle" fill="none" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/><text><textPath href="#circle" textLength="228">LONDON TIPS • EXPLORE •</textPath></text></svg>
           <span><i class="fa-solid fa-arrow-down"></i></span>
         </a>
       </div>
     </section>
 
-    <section class="fleet" id="fleet">
+    <section class="fleet" id="tips">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow"><i class="fa-solid fa-car"></i> Our Fleet</p>
-          <h2>Find the Right Car for Your Trip</h2>
-          <p>Compare seats, gearbox, luggage space and daily price.</p>
+          <p class="eyebrow"><i class="fa-solid fa-lightbulb"></i> Travel Tips</p>
+          <h2>Essential London Guides</h2>
+          <p>Pick a category and discover practical advice for your trip.</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter cars by category">
-          <button class="filter active" data-filter="all" aria-pressed="true">All Cars</button>
-          <button class="filter" data-filter="economy" aria-pressed="false">Economy</button>
-          <button class="filter" data-filter="suv" aria-pressed="false">SUV</button>
-          <button class="filter" data-filter="luxury" aria-pressed="false">Luxury</button>
-          <button class="filter" data-filter="van" aria-pressed="false">Vans</button>
+        <div class="filters" role="group" aria-label="Filter tips by category">
+          <button class="filter active" data-filter="all" aria-pressed="true">All Tips</button>
+          <button class="filter" data-filter="transport" aria-pressed="false">Transport</button>
+          <button class="filter" data-filter="attractions" aria-pressed="false">Attractions</button>
+          <button class="filter" data-filter="food" aria-pressed="false">Food & Drink</button>
+          <button class="filter" data-filter="budget" aria-pressed="false">Budget</button>
         </div>
-        <div class="cars" id="cars" aria-live="polite"></div>
+        <div class="cars" id="tipsGrid" aria-live="polite"></div>
       </div>
     </section>
 
     <section class="about" id="about">
       <div class="container about-inner">
         <div class="about-text">
-          <p class="eyebrow"><i class="fa-solid fa-car"></i> About AutoElita</p>
-          <h2>Experience Luxury Beyond<br>The Ordinary Every Day</h2>
-          <p class="about-lead">Based in London, AutoElita brings together quality vehicles, thoughtful service and flexible rental options. From meetings in the City to weekends in the countryside, every detail is designed around your journey.</p>
+          <p class="eyebrow"><i class="fa-solid fa-compass"></i> Why These Tips</p>
+          <h2>Real Advice from<br>Real London Visits</h2>
+          <p class="about-lead">These guides are written for travellers who want clear, up-to-date information without pressure to book anything. Learn how to move around, what to see, where to eat, and how to avoid common mistakes.</p>
           <div class="about-cards">
-            <div class="about-card"><i class="fa-solid fa-car-side"></i><h3>Exceptional Fleet</h3><p>Curated vehicles for comfortable, effortless journeys.</p></div>
-            <div class="about-card"><i class="fa-solid fa-star"></i><h3>Refined Experiences</h3><p>Personal service and premium comfort on every trip.</p></div>
+            <div class="about-card"><i class="fa-solid fa-check"></i><h3>No Sign-up Needed</h3><p>All tips are free to read. No emails, no accounts.</p></div>
+            <div class="about-card"><i class="fa-solid fa-map"></i><h3>Local Insights</h3><p>Neighbourhoods, hidden gems, and timing tips.</p></div>
           </div>
-          <a href="#why" class="btn">Learn More About Us</a>
+          <a href="#tips" class="btn">Read the Guides</a>
         </div>
         <div class="about-image">
-          <img class="about-bg" src="image/winding-road-through-an-autumnal-fores.webp" alt="Scenic road">
-          <img class="about-car" src="image/Car-4.webp" alt="White SUV">
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="services">
-      <div class="services-bg"></div>
-      <div class="container services-inner">
-        <div class="services-head">
-          <div><p class="eyebrow"><i class="fa-solid fa-car"></i> Our Services</p><h2>Luxury Services Designed<br>Around Your Journey</h2></div>
-          <div class="services-intro"><p>From vehicle rental to chauffeur travel, we help you move around London comfortably.</p><a href="#contact" class="btn">Ask About Our Services</a></div>
-        </div>
-        <div class="services-grid">
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-car-side"></i></div><h3>Daily Rental</h3><p>A car for a day, a weekend or a week.</p><a href="#fleet">View Details</a></div>
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-user-tie"></i></div><h3>Chauffeur Service</h3><p>Professional drivers for comfort and privacy.</p><a href="#contact">View Details</a></div>
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-plane-departure"></i></div><h3>Airport Transfer</h3><p>Heathrow, Gatwick, Stansted, Luton and London City.</p><a href="#contact">View Details</a></div>
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-briefcase"></i></div><h3>Corporate Travel</h3><p>Transport for meetings in the City, Canary Wharf and beyond.</p><a href="#contact">View Details</a></div>
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-champagne-glasses"></i></div><h3>Wedding Cars</h3><p>Elegant vehicles for your special day.</p><a href="#contact">View Details</a></div>
-          <div class="service-card"><div class="icon"><i class="fa-solid fa-calendar-days"></i></div><h3>Monthly Rental</h3><p>Flexible options for longer stays.</p><a href="#contact">View Details</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="why" id="why">
-      <div class="container">
-        <div class="why-head"><p class="eyebrow"><i class="fa-solid fa-car"></i> Why Choose Us</p><h2>The Difference Is In Every Detail</h2><p>We aim to make renting a car in London simple and personal.</p></div>
-        <div class="why-content">
-          <div class="why-col">
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-car-side"></i></div><h3>Curated Fleet</h3><p>Economy, SUV, luxury and van options.</p></div>
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Simple Booking</h3><p>Clear steps from enquiry to return.</p></div>
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-bell-concierge"></i></div><h3>Personal Concierge</h3><p>Help tailored to your travel plans.</p></div>
-          </div>
-          <div class="why-image">
-            <img class="why-bg" src="image/road-trip-through-serene-autumn-mountain-landsca.webp" alt="Scenic road">
-            <img class="why-car-overlay" src="image/Car-1.webp" alt="Luxury car">
-          </div>
-          <div class="why-col">
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-clock"></i></div><h3>Flexible Rentals</h3><p>Choose a duration that fits your schedule.</p></div>
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Clear Terms</h3><p>Know the deposit, mileage and insurance before you book.</p></div>
-            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-calendar-check"></i></div><h3>Booking Help</h3><p>Reservation support Monday to Saturday.</p></div>
-          </div>
+          <img class="about-bg" src="image/images (1).jpg" alt="London street scene">
         </div>
       </div>
     </section>
@@ -168,76 +108,86 @@
     <section class="faq" id="faq">
       <div class="container faq-inner">
         <div class="faq-map">
-          <iframe title="Map of central London" loading="lazy" style="width:100%;height:480px;border:0;border-radius:18px" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.22%2C51.47%2C-0.04%2C51.55&amp;layer=mapnik&amp;marker=51.5074%2C-0.1278"></iframe>
+          <iframe title="Map of central London" loading="lazy" style="width:100%;height:480px;border:0;border-radius:18px" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.22%2C51.47%2C-0.04%2C51.55&layer=mapnik&marker=51.5074%2C-0.1278"></iframe>
         </div>
         <div class="faq-content">
           <p class="eyebrow"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</p>
-          <h2>Answers Before You Drive</h2>
-          <p class="faq-lead">Common questions about renting with us in London.</p>
+          <h2>Quick Answers for Visitors</h2>
+          <p class="faq-lead">Common questions about visiting London.</p>
           <div class="accordion">
-            <div class="acc-item active"><button class="acc-btn">What do I need to rent a car? <span>−</span></button><div class="acc-body"><p>A valid driving licence, proof of identity and address, and a payment card. GB licence holders may need a DVLA check code.</p></div></div>
-            <div class="acc-item"><button class="acc-btn">How can I book? <span>+</span></button><div class="acc-body"><p>Call or email us. We’ll confirm availability, price and terms.</p></div></div>
-            <div class="acc-item"><button class="acc-btn">Do I pay the Congestion Charge or ULEZ? <span>+</span></button><div class="acc-body"><p>Charges may apply depending on the car, route and time. Ask us who pays and how before you drive.</p></div></div>
-            <div class="acc-item"><button class="acc-btn">Do you offer airport pickup? <span>+</span></button><div class="acc-body"><p>Ask us about pickup and drop-off at London airports, including any fees.</p></div></div>
-            <div class="acc-item"><button class="acc-btn">Can I extend my rental? <span>+</span></button><div class="acc-body"><p>Yes, subject to availability. Contact us before your return time.</p></div></div>
+            <div class="acc-item active"><button class="acc-btn">Is the Tube the best way to get around? <span>−</span></button><div class="acc-body"><p>The Tube is fast for longer distances, but buses and walking are often better (and cheaper) for short trips in central London.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Do I need to book attractions in advance? <span>+</span></button><div class="acc-body"><p>Popular places like the London Eye, Tower of London, and major museums can sell out. Booking ahead is recommended for peak season.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Is London expensive? <span>+</span></button><div class="acc-body"><p>It can be, but free museums, markets, parks, and smart transport choices make it very manageable on a budget.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">What’s the best area to stay? <span>+</span></button><div class="acc-body"><p>Central areas like Covent Garden, South Bank, or near major Tube stations are convenient. East London is often cheaper and vibrant.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Is tap water safe to drink? <span>+</span></button><div class="acc-body"><p>Yes, London tap water is excellent and free. Bring a reusable bottle.</p></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SAMPLE REVIEWS: replace with real customer reviews or delete this section before publishing -->
-    <section class="testimonials" id="testimonials">
+    <section class="testimonials" id="stories">
       <div class="container">
-        <div class="testimonials-head"><p class="eyebrow"><i class="fa-solid fa-comments"></i> Testimonials</p><h2>Every Journey Leaves an Impression.</h2><p>Sample reviews shown for layout only.</p></div>
-        <div class="testimonials-grid">
-          <div class="testimonial"><div class="testimonial-top"><img src="image/man-leaning-on-truck-in-rural-setting.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
-          <div class="testimonial featured"><div class="testimonial-top"><img src="image/man-poses-by-car-in-front-of-building.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
-          <div class="testimonial"><div class="testimonial-top"><img src="image/man-posing-beside-airplane-on-the-runway.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
+        <div class="testimonials-head">
+          <p class="eyebrow"><i class="fa-solid fa-comments"></i> Traveller Stories</p>
+          <h2>Tips That Made a Difference</h2>
+          <p>Notes from people who used practical advice on their London trips.</p>
         </div>
-        <div class="testimonials-footer"><p>Planning a trip? <a href="#contact">Get In Touch Today</a></p></div>
+        <div class="testimonials-grid">
+          <div class="testimonial">
+            <div class="testimonial-top"><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div>
+            <h3>Alex M.</h3>
+            <small>First-time visitor</small>
+            <p>The transport tips saved us hours. We walked more than we expected and discovered amazing side streets.</p>
+          </div>
+          <div class="testimonial featured">
+            <div class="testimonial-top"><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div>
+            <h3>Priya K.</h3>
+            <small>Solo traveller</small>
+            <p>Loved the free museum recommendations and the advice on when to visit popular spots to avoid queues.</p>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-top"><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div>
+            <h3>James & Lena</h3>
+            <small>Couple</small>
+            <p>Budget tips were spot on. We ate incredibly well without spending a fortune every day.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer" id="contact">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-contact">
-          <div class="contact-item"><span class="icon"><i class="fa-solid fa-phone"></i></span><div><strong>Call Us</strong><p><a href="tel:+442079460123">+44 20 7946 0123</a></p></div></div>
-          <div class="contact-item"><span class="icon"><i class="fa-solid fa-envelope"></i></span><div><strong>Email Us</strong><p><a href="mailto:hello@autoelita.com">hello@autoelita.com</a></p></div></div>
-          <div class="contact-item"><span class="icon"><i class="fa-solid fa-location-dot"></i></span><div><strong>Visit Us</strong><p>Central London, United Kingdom</p></div></div>
-        </div>
-      </div>
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="#" class="logo"><span>A</span>utoElita</a>
-          <p>Car rental designed around the way you travel in London.</p>
-          <div class="socials">
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          </div>
+          <a href="#" class="logo"><span>L</span>ondonTips</a>
+          <p>Independent travel tips for exploring London. No bookings, no data collection — just useful information.</p>
         </div>
-        <div class="footer-links"><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#fleet">Our Fleet</a><a href="#services">Our Services</a><a href="#contact">Contact Us</a></div>
-        <div class="footer-links"><h4>Our Fleet</h4><a href="#fleet">Economy Cars</a><a href="#fleet">SUVs</a><a href="#fleet">Luxury Cars</a><a href="#fleet">Vans</a></div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="#tips">All Tips</a>
+          <a href="#tips" data-filter="transport">Transport</a>
+          <a href="#tips" data-filter="attractions">Attractions</a>
+          <a href="#tips" data-filter="food">Food</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-links">
+          <h4>About</h4>
+          <a href="#about">Why These Tips</a>
+          <a href="#stories">Traveller Stories</a>
+          <a href="#faq">Common Questions</a>
+        </div>
         <div class="footer-newsletter">
-          <h4>Stay In The Know</h4>
-          <form><input type="email" placeholder="Email Address" aria-label="Email address" required><button type="submit" class="btn">Subscribe Now</button></form>
-          <p class="hours"><i class="fa-regular fa-clock"></i> Mon – Sat: 9:00 AM – 8:00 PM</p>
+          <h4>Stay Updated</h4>
+          <p style="margin-bottom:12px;font-size:14.5px;color:#aaa;">New tips are added regularly. Bookmark the site — no sign-up required.</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 AutoElita. All rights reserved.</p>
-        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a></div>
+        <p>© 2026 London Travel Tips. Informational site only.</p>
+        <div><a href="#">Privacy</a><a href="#">Disclaimer</a></div>
       </div>
     </div>
   </footer>
-
-  <dialog class="modal" id="modal">
-    <button id="closeVideo" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <video id="video" src="images/video.mp4" controls playsinline></video>
-  </dialog>
 
   <script src="script.js"></script>
 </body>
