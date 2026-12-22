@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoElita | Car Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#" class="logo"><span>A</span>utoElita</a>
+
+      <nav class="menu" id="menu" aria-label="Main menu">
+        <ul>
+          <li><a href="#home" class="link active">Home</a></li>
+          <li><a href="#about" class="link">About</a></li>
+          <li class="has-sub">
+            <button class="link sub-toggle" aria-expanded="false">Cars <i>+</i></button>
+            <ul class="submenu">
+              <li><a href="#fleet" data-filter="economy">Economy</a></li>
+              <li><a href="#fleet" data-filter="suv">SUV</a></li>
+              <li><a href="#fleet" data-filter="luxury">Luxury</a></li>
+              <li><a href="#fleet" data-filter="van">Vans</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <button class="link sub-toggle" aria-expanded="false">Services <i>+</i></button>
+            <ul class="submenu">
+              <li><a href="#">Daily Rental</a></li>
+              <li><a href="#">Monthly Rental</a></li>
+              <li><a href="#">Airport Transfer</a></li>
+              <li><a href="#">Wedding Cars</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact" class="link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="btn nav-btn">Book Now</a>
+
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+
+        <div class="hero-text">
+          <p class="eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.500zm1.400 2-1.200 3h12.600l-1.200-3zM6 13a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3m12 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3"/></svg>
+            Car Rental
+          </p>
+          <h1>Drive in Style,<br>Travel Worry-Free</h1>
+          <p class="lead">Choose the car that suits you, from economy models to luxury rides. For business, holidays or special occasions, AutoElita has the right key for you.</p>
+          <a href="#contact" class="btn">Book Your Car</a>
+
+          <ul class="features">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 4l-2 6 5 11 5-11-2-6"/></svg>
+              <div><strong>Quality Fleet</strong><small>Clean and serviced cars.</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 2-3 2.500-6 2.500"/></svg>
+              <div><strong>24/7 Support</strong><small>Here any time.</small></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>
+              <div><strong>Safe &amp; Secure</strong><small>Clear terms, no surprises.</small></div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="card">
+          <button class="card-media" id="openVideo" aria-label="Watch video">
+            <span class="play">▶</span>
+          </button>
+          <div class="card-info">
+            <div class="avatars"><span></span><span></span><span></span><b>+</b></div>
+            <p>Happy customers<br>love our cars</p>
+            <a href="#contact">Reserve a Car</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom curve with rotating text -->
+      <div class="bottom">
+        <a href="#fleet" class="badge" aria-label="Discover more">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path id="circle" fill="none" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/>
+            <text><textPath href="#circle" textLength="228">DRIVE IN STYLE • AUTOELITA •</textPath></text>
+          </svg>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="fleet" id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our Fleet</p>
+          <h2>Find the Right Car for Your Trip</h2>
+          <p>Pick a category and compare seats, gearbox, luggage space and daily price.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter cars by category">
+          <button class="filter active" data-filter="all" aria-pressed="true">All Cars</button>
+          <button class="filter" data-filter="economy" aria-pressed="false">Economy</button>
+          <button class="filter" data-filter="suv" aria-pressed="false">SUV</button>
+          <button class="filter" data-filter="luxury" aria-pressed="false">Luxury</button>
+          <button class="filter" data-filter="van" aria-pressed="false">Vans</button>
+        </div>
+
+        <div class="cars" id="cars" aria-live="polite"></div>
+      </div>
+    </section>
+
+  <section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <p class="eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5zm1.4 2-1.2 3h12.6l-1.2-3z"/></svg>
+        About AutoElita
+      </p>
+      <h2>Experience Luxury Beyond<br>The Ordinary Every Day</h2>
+      <p class="about-lead">AutoElita brings together exceptional vehicles, thoughtful service, and effortless flexibility to create a luxury rental experience that feels distinctly yours. From executive city travel to weekend escapes, every detail is designed around your journey.</p>
+
+      <div class="about-cards">
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
+          <h3>Exceptional Fleet</h3>
+          <p>Curated luxury vehicles crafted for memorable and effortless journeys.</p>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
+          <h3>Refined Experiences</h3>
+          <p>Personalized service and premium comfort designed for every journey.</p>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn">Learn More About Us</a>
+    </div>
+
+    <div class="about-image">
+      <img class="about-bg" src="image/winding-road-through-an-autumnal-fores.webp" alt="Scenic road">
+      <img class="about-car" src="image/Car-4.webp" alt="White SUV">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-bg"></div>
+  <div class="container services-inner">
+    <div class="services-head">
+      <div>
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
+          Our Services
+        </p>
+        <h2>Luxury Services Designed<br>Around Your Journey</h2>
+      </div>
+      <div class="services-intro">
+        <p>From premium vehicle rentals to personalized chauffeur experiences, AutoElita offers refined mobility solutions designed to make every journey comfortable, effortless, and unforgettable.</p>
+        <a href="#contact" class="btn">Discover All Services</a>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>Exceptional Fleet</h3>
+        <p>Premium vehicles for stylish, comfortable, unforgettable journeys.</p>
+        <a href="#fleet">View Details</a>
+      </div>
+      <div class="service-card">
+        <div class="icon">👤</div>
+        <h3>Chauffeur Service</h3>
+        <p>Professional rides with comfort, privacy, and personalized service.</p>
+        <a href="#contact">View Details</a>
+      </div>
+      <div class="service-card">
+        <div class="icon">✈️</div>
+        <h3>Airport Transfer</h3>
+        <p>Seamless airport rides designed for comfort and convenience.</p>
+        <a href="#contact">View Details</a>
+      </div>
+      <div class="service-card">
+        <div class="icon">💼</div>
+        <h3>Corporate Travel</h3>
+        <p>Executive transportation tailored for business journeys.</p>
+        <a href="#contact">View Details</a>
+      </div>
+      <div class="service-card">
+        <div class="icon">🎁</div>
+        <h3>Special Occasions</h3>
+        <p>Luxury vehicles that make memorable moments truly exceptional.</p>
+        <a href="#contact">View Details</a>
+      </div>
+      <div class="service-card">
+        <div class="icon">📅</div>
+        <h3>Long-Term Rental</h3>
+        <p>Flexible luxury rentals designed around longer journeys.</p>
+        <a href="#contact">View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-head">
+      <p class="eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
+        Why Choose Us
+      </p>
+      <h2>The Difference Is In Every Detail</h2>
+      <p>From our carefully curated fleet to our attentive concierge service, every part of the AutoElita experience is designed to make luxury travel feel effortless, personal, and exceptional.</p>
+    </div>
+
+    <div class="why-content">
+      <!-- Left features -->
+      <div class="why-col">
+        <div class="why-item">
+          <div class="why-icon">🚙</div>
+          <h3>Curated Luxury Fleet</h3>
+          <p>Discover an exceptional collection of premium vehicles for every journey.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🚗</div>
+          <h3>Seamless Experience</h3>
+          <p>Enjoy effortless booking and a smooth rental experience from start to finish.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">👥</div>
+          <h3>Personal Concierge</h3>
+          <p>Receive personalized assistance tailored to your preferences and travel plans.</p>
+        </div>
+      </div>
+
+      <!-- Center image -->
+   <div class="why-image">
+  <img class="why-bg" src="image/why-road.webp" alt="Scenic road">
+  <img class="why-car-overlay" src="image/orange-car.webp" alt="Luxury car">
+</div>
+
+      <!-- Right features -->
+      <div class="why-col">
+        <div class="why-item">
+          <div class="why-icon">⏱️</div>
+          <h3>Flexible Rentals</h3>
+          <p>Choose flexible rental durations that fit your schedule and lifestyle.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🛡️</div>
+          <h3>Premium Standards</h3>
+          <p>Experience exceptional vehicle care, comfort, and attention to every detail.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📋</div>
+          <h3>Always Ready</h3>
+          <p>Get dedicated reservation assistance whenever your next journey calls.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <dialog class="modal" id="modal">
+    <button id="closeVideo" aria-label="Close">✕</button>
+    <video id="video" src="images/video.mp4" controls playsinline></video>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
