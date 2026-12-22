@@ -111,3 +111,21 @@ document.querySelectorAll('[data-filter]').forEach(el => {
 });
 
 showCars('all');
+
+// FAQ Accordion
+document.querySelectorAll('.acc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('active');
+
+    document.querySelectorAll('.acc-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('span').textContent = '+';
+    });
+
+    if (!isOpen) {
+      item.classList.add('active');
+      btn.querySelector('span').textContent = '−';
+    }
+  });
+});

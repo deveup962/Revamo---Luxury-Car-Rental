@@ -3,25 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoElita | Car Rental</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>AutoElita | Car Rental in London</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .eyebrow i{color:var(--gold)}
+    .features i{font-size:26px;color:var(--gold)}
+    .about-card i{font-size:24px;color:#c9a46a;margin-bottom:12px}
+    .service-card .icon{color:var(--gold)}
+    .why-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#f8f2e6;color:#9a7322;font-size:20px}
+    .specs li::before{font-family:"Font Awesome 6 Free";font-weight:900;margin-right:6px;color:#9a7322}
+    .specs li:nth-child(1)::before{content:"\f500"}
+    .specs li:nth-child(2)::before{content:"\f085"}
+    .specs li:nth-child(3)::before{content:"\f0f2"}
+    .loader{position:fixed;inset:0;z-index:999;display:grid;place-content:center;background:#101010;color:#e9c582;font-size:56px;animation:hide .5s 1.2s forwards}
+    @keyframes hide{to{opacity:0;visibility:hidden}}
+  </style>
 </head>
 <body>
+  <div class="loader" aria-hidden="true"><i class="fa-solid fa-car-side fa-bounce"></i></div>
 
-  <!-- NAVBAR -->
   <header class="header" id="header">
     <div class="container nav">
       <a href="#" class="logo"><span>A</span>utoElita</a>
-
       <nav class="menu" id="menu" aria-label="Main menu">
         <ul>
           <li><a href="#home" class="link active">Home</a></li>
           <li><a href="#about" class="link">About</a></li>
           <li class="has-sub">
-            <button class="link sub-toggle" aria-expanded="false">Cars <i>+</i></button>
+            <button class="link sub-toggle" aria-expanded="false">Cars <i class="fa-solid fa-chevron-down"></i></button>
             <ul class="submenu">
               <li><a href="#fleet" data-filter="economy">Economy</a></li>
               <li><a href="#fleet" data-filter="suv">SUV</a></li>
@@ -30,76 +41,49 @@
             </ul>
           </li>
           <li class="has-sub">
-            <button class="link sub-toggle" aria-expanded="false">Services <i>+</i></button>
+            <button class="link sub-toggle" aria-expanded="false">Services <i class="fa-solid fa-chevron-down"></i></button>
             <ul class="submenu">
-              <li><a href="#">Daily Rental</a></li>
-              <li><a href="#">Monthly Rental</a></li>
-              <li><a href="#">Airport Transfer</a></li>
-              <li><a href="#">Wedding Cars</a></li>
+              <li><a href="#services">Daily Rental</a></li>
+              <li><a href="#services">Monthly Rental</a></li>
+              <li><a href="#services">Airport Transfer</a></li>
+              <li><a href="#services">Wedding Cars</a></li>
             </ul>
           </li>
           <li><a href="#contact" class="link">Contact</a></li>
         </ul>
       </nav>
-
       <a href="#contact" class="btn nav-btn">Book Now</a>
-
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <!-- HERO -->
   <main>
     <section class="hero" id="home">
       <div class="container hero-inner">
-
         <div class="hero-text">
-          <p class="eyebrow">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.500zm1.400 2-1.200 3h12.600l-1.200-3zM6 13a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3m12 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3"/></svg>
-            Car Rental
-          </p>
-          <h1>Drive in Style,<br>Travel Worry-Free</h1>
-          <p class="lead">Choose the car that suits you, from economy models to luxury rides. For business, holidays or special occasions, AutoElita has the right key for you.</p>
+          <p class="eyebrow"><i class="fa-solid fa-location-dot"></i> Car Rental in London</p>
+          <h1>Drive London in Style,<br>Travel Worry-Free</h1>
+          <p class="lead">From city-friendly economy cars to luxury rides, AutoElita has the right car for business, holidays and special occasions in London and beyond.</p>
           <a href="#contact" class="btn">Book Your Car</a>
-
           <ul class="features">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20M9 4l-2 6 5 11 5-11-2-6"/></svg>
-              <div><strong>Quality Fleet</strong><small>Clean and serviced cars.</small></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 2-3 2.500-6 2.500"/></svg>
-              <div><strong>24/7 Support</strong><small>Here any time.</small></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>
-              <div><strong>Safe &amp; Secure</strong><small>Clear terms, no surprises.</small></div>
-            </li>
+            <li><i class="fa-solid fa-gem"></i><div><strong>Quality Fleet</strong><small>Clean and serviced cars.</small></div></li>
+            <li><i class="fa-solid fa-headset"></i><div><strong>Friendly Support</strong><small>Mon to Sat.</small></div></li>
+            <li><i class="fa-solid fa-shield-halved"></i><div><strong>Safe &amp; Secure</strong><small>Clear terms, no surprises.</small></div></li>
           </ul>
         </div>
-
         <aside class="card">
-          <button class="card-media" id="openVideo" aria-label="Watch video">
-            <span class="play">▶</span>
-          </button>
+          <button class="card-media" id="openVideo" aria-label="Watch video"><span class="play"><i class="fa-solid fa-play"></i></span></button>
           <div class="card-info">
-            <div class="avatars"><span></span><span></span><span></span><b>+</b></div>
-            <p>Happy customers<br>love our cars</p>
+            <div class="avatars"><span></span><span></span><span></span><b><i class="fa-solid fa-plus"></i></b></div>
+            <p>Your London journey<br>starts here</p>
             <a href="#contact">Reserve a Car</a>
           </div>
         </aside>
       </div>
-
-      <!-- Bottom curve with rotating text -->
       <div class="bottom">
         <a href="#fleet" class="badge" aria-label="Discover more">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path id="circle" fill="none" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/>
-            <text><textPath href="#circle" textLength="228">DRIVE IN STYLE • AUTOELITA •</textPath></text>
-          </svg>
-          <span>↗</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path id="circle" fill="none" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/><text><textPath href="#circle" textLength="228">DRIVE IN STYLE • AUTOELITA •</textPath></text></svg>
+          <span><i class="fa-solid fa-arrow-down"></i></span>
         </a>
       </div>
     </section>
@@ -107,11 +91,10 @@
     <section class="fleet" id="fleet">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Our Fleet</p>
+          <p class="eyebrow"><i class="fa-solid fa-car"></i> Our Fleet</p>
           <h2>Find the Right Car for Your Trip</h2>
-          <p>Pick a category and compare seats, gearbox, luggage space and daily price.</p>
+          <p>Compare seats, gearbox, luggage space and daily price.</p>
         </div>
-
         <div class="filters" role="group" aria-label="Filter cars by category">
           <button class="filter active" data-filter="all" aria-pressed="true">All Cars</button>
           <button class="filter" data-filter="economy" aria-pressed="false">Economy</button>
@@ -119,164 +102,140 @@
           <button class="filter" data-filter="luxury" aria-pressed="false">Luxury</button>
           <button class="filter" data-filter="van" aria-pressed="false">Vans</button>
         </div>
-
         <div class="cars" id="cars" aria-live="polite"></div>
       </div>
     </section>
 
-  <section class="about" id="about">
-  <div class="container about-inner">
-    <div class="about-text">
-      <p class="eyebrow">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5zm1.4 2-1.2 3h12.6l-1.2-3z"/></svg>
-        About AutoElita
-      </p>
-      <h2>Experience Luxury Beyond<br>The Ordinary Every Day</h2>
-      <p class="about-lead">AutoElita brings together exceptional vehicles, thoughtful service, and effortless flexibility to create a luxury rental experience that feels distinctly yours. From executive city travel to weekend escapes, every detail is designed around your journey.</p>
-
-      <div class="about-cards">
-        <div class="about-card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
-          <h3>Exceptional Fleet</h3>
-          <p>Curated luxury vehicles crafted for memorable and effortless journeys.</p>
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div class="about-text">
+          <p class="eyebrow"><i class="fa-solid fa-car"></i> About AutoElita</p>
+          <h2>Experience Luxury Beyond<br>The Ordinary Every Day</h2>
+          <p class="about-lead">Based in London, AutoElita brings together quality vehicles, thoughtful service and flexible rental options. From meetings in the City to weekends in the countryside, every detail is designed around your journey.</p>
+          <div class="about-cards">
+            <div class="about-card"><i class="fa-solid fa-car-side"></i><h3>Exceptional Fleet</h3><p>Curated vehicles for comfortable, effortless journeys.</p></div>
+            <div class="about-card"><i class="fa-solid fa-star"></i><h3>Refined Experiences</h3><p>Personal service and premium comfort on every trip.</p></div>
+          </div>
+          <a href="#why" class="btn">Learn More About Us</a>
         </div>
-        <div class="about-card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>
-          <h3>Refined Experiences</h3>
-          <p>Personalized service and premium comfort designed for every journey.</p>
+        <div class="about-image">
+          <img class="about-bg" src="image/winding-road-through-an-autumnal-fores.webp" alt="Scenic road">
+          <img class="about-car" src="image/Car-4.webp" alt="White SUV">
         </div>
       </div>
+    </section>
 
-      <a href="#contact" class="btn">Learn More About Us</a>
-    </div>
-
-    <div class="about-image">
-      <img class="about-bg" src="image/winding-road-through-an-autumnal-fores.webp" alt="Scenic road">
-      <img class="about-car" src="image/Car-4.webp" alt="White SUV">
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="services-bg"></div>
-  <div class="container services-inner">
-    <div class="services-head">
-      <div>
-        <p class="eyebrow">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
-          Our Services
-        </p>
-        <h2>Luxury Services Designed<br>Around Your Journey</h2>
-      </div>
-      <div class="services-intro">
-        <p>From premium vehicle rentals to personalized chauffeur experiences, AutoElita offers refined mobility solutions designed to make every journey comfortable, effortless, and unforgettable.</p>
-        <a href="#contact" class="btn">Discover All Services</a>
-      </div>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="icon">🚗</div>
-        <h3>Exceptional Fleet</h3>
-        <p>Premium vehicles for stylish, comfortable, unforgettable journeys.</p>
-        <a href="#fleet">View Details</a>
-      </div>
-      <div class="service-card">
-        <div class="icon">👤</div>
-        <h3>Chauffeur Service</h3>
-        <p>Professional rides with comfort, privacy, and personalized service.</p>
-        <a href="#contact">View Details</a>
-      </div>
-      <div class="service-card">
-        <div class="icon">✈️</div>
-        <h3>Airport Transfer</h3>
-        <p>Seamless airport rides designed for comfort and convenience.</p>
-        <a href="#contact">View Details</a>
-      </div>
-      <div class="service-card">
-        <div class="icon">💼</div>
-        <h3>Corporate Travel</h3>
-        <p>Executive transportation tailored for business journeys.</p>
-        <a href="#contact">View Details</a>
-      </div>
-      <div class="service-card">
-        <div class="icon">🎁</div>
-        <h3>Special Occasions</h3>
-        <p>Luxury vehicles that make memorable moments truly exceptional.</p>
-        <a href="#contact">View Details</a>
-      </div>
-      <div class="service-card">
-        <div class="icon">📅</div>
-        <h3>Long-Term Rental</h3>
-        <p>Flexible luxury rentals designed around longer journeys.</p>
-        <a href="#contact">View Details</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="why">
-  <div class="container">
-    <div class="why-head">
-      <p class="eyebrow">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.5 6h13l2 5H22v7h-3v2h-3v-2H8v2H5v-2H2v-7h1.5z"/></svg>
-        Why Choose Us
-      </p>
-      <h2>The Difference Is In Every Detail</h2>
-      <p>From our carefully curated fleet to our attentive concierge service, every part of the AutoElita experience is designed to make luxury travel feel effortless, personal, and exceptional.</p>
-    </div>
-
-    <div class="why-content">
-      <!-- Left features -->
-      <div class="why-col">
-        <div class="why-item">
-          <div class="why-icon">🚙</div>
-          <h3>Curated Luxury Fleet</h3>
-          <p>Discover an exceptional collection of premium vehicles for every journey.</p>
+    <section class="services" id="services">
+      <div class="services-bg"></div>
+      <div class="container services-inner">
+        <div class="services-head">
+          <div><p class="eyebrow"><i class="fa-solid fa-car"></i> Our Services</p><h2>Luxury Services Designed<br>Around Your Journey</h2></div>
+          <div class="services-intro"><p>From vehicle rental to chauffeur travel, we help you move around London comfortably.</p><a href="#contact" class="btn">Ask About Our Services</a></div>
         </div>
-        <div class="why-item">
-          <div class="why-icon">🚗</div>
-          <h3>Seamless Experience</h3>
-          <p>Enjoy effortless booking and a smooth rental experience from start to finish.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">👥</div>
-          <h3>Personal Concierge</h3>
-          <p>Receive personalized assistance tailored to your preferences and travel plans.</p>
+        <div class="services-grid">
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-car-side"></i></div><h3>Daily Rental</h3><p>A car for a day, a weekend or a week.</p><a href="#fleet">View Details</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-user-tie"></i></div><h3>Chauffeur Service</h3><p>Professional drivers for comfort and privacy.</p><a href="#contact">View Details</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-plane-departure"></i></div><h3>Airport Transfer</h3><p>Heathrow, Gatwick, Stansted, Luton and London City.</p><a href="#contact">View Details</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-briefcase"></i></div><h3>Corporate Travel</h3><p>Transport for meetings in the City, Canary Wharf and beyond.</p><a href="#contact">View Details</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-champagne-glasses"></i></div><h3>Wedding Cars</h3><p>Elegant vehicles for your special day.</p><a href="#contact">View Details</a></div>
+          <div class="service-card"><div class="icon"><i class="fa-solid fa-calendar-days"></i></div><h3>Monthly Rental</h3><p>Flexible options for longer stays.</p><a href="#contact">View Details</a></div>
         </div>
       </div>
+    </section>
 
-      <!-- Center image -->
-   <div class="why-image">
-  <img class="why-bg" src="image/why-road.webp" alt="Scenic road">
-  <img class="why-car-overlay" src="image/orange-car.webp" alt="Luxury car">
-</div>
-
-      <!-- Right features -->
-      <div class="why-col">
-        <div class="why-item">
-          <div class="why-icon">⏱️</div>
-          <h3>Flexible Rentals</h3>
-          <p>Choose flexible rental durations that fit your schedule and lifestyle.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">🛡️</div>
-          <h3>Premium Standards</h3>
-          <p>Experience exceptional vehicle care, comfort, and attention to every detail.</p>
-        </div>
-        <div class="why-item">
-          <div class="why-icon">📋</div>
-          <h3>Always Ready</h3>
-          <p>Get dedicated reservation assistance whenever your next journey calls.</p>
+    <section class="why" id="why">
+      <div class="container">
+        <div class="why-head"><p class="eyebrow"><i class="fa-solid fa-car"></i> Why Choose Us</p><h2>The Difference Is In Every Detail</h2><p>We aim to make renting a car in London simple and personal.</p></div>
+        <div class="why-content">
+          <div class="why-col">
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-car-side"></i></div><h3>Curated Fleet</h3><p>Economy, SUV, luxury and van options.</p></div>
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Simple Booking</h3><p>Clear steps from enquiry to return.</p></div>
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-bell-concierge"></i></div><h3>Personal Concierge</h3><p>Help tailored to your travel plans.</p></div>
+          </div>
+          <div class="why-image">
+            <img class="why-bg" src="image/road-trip-through-serene-autumn-mountain-landsca.webp" alt="Scenic road">
+            <img class="why-car-overlay" src="image/Car-1.webp" alt="Luxury car">
+          </div>
+          <div class="why-col">
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-clock"></i></div><h3>Flexible Rentals</h3><p>Choose a duration that fits your schedule.</p></div>
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Clear Terms</h3><p>Know the deposit, mileage and insurance before you book.</p></div>
+            <div class="why-item"><div class="why-icon"><i class="fa-solid fa-calendar-check"></i></div><h3>Booking Help</h3><p>Reservation support Monday to Saturday.</p></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container faq-inner">
+        <div class="faq-map">
+          <iframe title="Map of central London" loading="lazy" style="width:100%;height:480px;border:0;border-radius:18px" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.22%2C51.47%2C-0.04%2C51.55&amp;layer=mapnik&amp;marker=51.5074%2C-0.1278"></iframe>
+        </div>
+        <div class="faq-content">
+          <p class="eyebrow"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</p>
+          <h2>Answers Before You Drive</h2>
+          <p class="faq-lead">Common questions about renting with us in London.</p>
+          <div class="accordion">
+            <div class="acc-item active"><button class="acc-btn">What do I need to rent a car? <span>−</span></button><div class="acc-body"><p>A valid driving licence, proof of identity and address, and a payment card. GB licence holders may need a DVLA check code.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">How can I book? <span>+</span></button><div class="acc-body"><p>Call or email us. We’ll confirm availability, price and terms.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Do I pay the Congestion Charge or ULEZ? <span>+</span></button><div class="acc-body"><p>Charges may apply depending on the car, route and time. Ask us who pays and how before you drive.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Do you offer airport pickup? <span>+</span></button><div class="acc-body"><p>Ask us about pickup and drop-off at London airports, including any fees.</p></div></div>
+            <div class="acc-item"><button class="acc-btn">Can I extend my rental? <span>+</span></button><div class="acc-body"><p>Yes, subject to availability. Contact us before your return time.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE REVIEWS: replace with real customer reviews or delete this section before publishing -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="testimonials-head"><p class="eyebrow"><i class="fa-solid fa-comments"></i> Testimonials</p><h2>Every Journey Leaves an Impression.</h2><p>Sample reviews shown for layout only.</p></div>
+        <div class="testimonials-grid">
+          <div class="testimonial"><div class="testimonial-top"><img src="image/man-leaning-on-truck-in-rural-setting.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
+          <div class="testimonial featured"><div class="testimonial-top"><img src="image/man-poses-by-car-in-front-of-building.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
+          <div class="testimonial"><div class="testimonial-top"><img src="image/man-posing-beside-airplane-on-the-runway.webp" alt=""><span class="quote"><i class="fa-solid fa-quote-right"></i></span></div><h3>Customer Name</h3><small>Sample review</small><p>A customer’s real comment about their rental goes here.</p></div>
+        </div>
+        <div class="testimonials-footer"><p>Planning a trip? <a href="#contact">Get In Touch Today</a></p></div>
+      </div>
+    </section>
   </main>
 
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-contact">
+          <div class="contact-item"><span class="icon"><i class="fa-solid fa-phone"></i></span><div><strong>Call Us</strong><p><a href="tel:+442079460123">+44 20 7946 0123</a></p></div></div>
+          <div class="contact-item"><span class="icon"><i class="fa-solid fa-envelope"></i></span><div><strong>Email Us</strong><p><a href="mailto:hello@autoelita.com">hello@autoelita.com</a></p></div></div>
+          <div class="contact-item"><span class="icon"><i class="fa-solid fa-location-dot"></i></span><div><strong>Visit Us</strong><p>Central London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#" class="logo"><span>A</span>utoElita</a>
+          <p>Car rental designed around the way you travel in London.</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links"><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#fleet">Our Fleet</a><a href="#services">Our Services</a><a href="#contact">Contact Us</a></div>
+        <div class="footer-links"><h4>Our Fleet</h4><a href="#fleet">Economy Cars</a><a href="#fleet">SUVs</a><a href="#fleet">Luxury Cars</a><a href="#fleet">Vans</a></div>
+        <div class="footer-newsletter">
+          <h4>Stay In The Know</h4>
+          <form><input type="email" placeholder="Email Address" aria-label="Email address" required><button type="submit" class="btn">Subscribe Now</button></form>
+          <p class="hours"><i class="fa-regular fa-clock"></i> Mon – Sat: 9:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AutoElita. All rights reserved.</p>
+        <div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a></div>
+      </div>
+    </div>
+  </footer>
+
   <dialog class="modal" id="modal">
-    <button id="closeVideo" aria-label="Close">✕</button>
+    <button id="closeVideo" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     <video id="video" src="images/video.mp4" controls playsinline></video>
   </dialog>
 
